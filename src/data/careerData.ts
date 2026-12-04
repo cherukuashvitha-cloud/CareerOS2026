@@ -1,4 +1,7 @@
 import type {
+  DisplayPreferences,
+  EducationLevel,
+  FontPreference,
   LearningRoute,
   Opportunity,
   QuizAnswers,
@@ -8,14 +11,103 @@ import type {
 } from '../types';
 
 export const ASSETS = {
+  logo: '/src/assets/images/mindpath_app_logo_1796379120289.jpg',
   mentorRobot: '/src/assets/images/mentor_robot_mascot_1796289226934.jpg',
   heroDesk: '/src/assets/images/career_journey_hero_1796289227094.jpg',
 };
 
+export interface FontOption {
+  id: FontPreference;
+  label: string;
+  bodyFamily: string;
+  displayFamily: string;
+}
+
+export const FONT_OPTIONS: FontOption[] = [
+  {
+    id: 'default',
+    label: 'DM Sans (Balanced)',
+    bodyFamily: '"DM Sans", system-ui, sans-serif',
+    displayFamily: '"Plus Jakarta Sans", system-ui, sans-serif',
+  },
+  {
+    id: 'outfit',
+    label: 'Outfit (Modern)',
+    bodyFamily: '"Outfit", system-ui, sans-serif',
+    displayFamily: '"Outfit", system-ui, sans-serif',
+  },
+  {
+    id: 'manrope',
+    label: 'Manrope (Crisp)',
+    bodyFamily: '"Manrope", system-ui, sans-serif',
+    displayFamily: '"Manrope", system-ui, sans-serif',
+  },
+  {
+    id: 'lora',
+    label: 'Lora (Classic Serif)',
+    bodyFamily: '"Lora", Georgia, serif',
+    displayFamily: '"Lora", Georgia, serif',
+  },
+  {
+    id: 'mono',
+    label: 'JetBrains Mono (Code)',
+    bodyFamily: '"JetBrains Mono", ui-monospace, monospace',
+    displayFamily: '"JetBrains Mono", ui-monospace, monospace',
+  },
+];
+
+export const DEFAULT_DISPLAY_PREFS: DisplayPreferences = {
+  theme: 'light',
+  font: 'default',
+};
+
+export interface EducationStageOption {
+  level: EducationLevel;
+  shortDesc: string;
+  gradeOrYearPresets: string[];
+}
+
+export const EDUCATION_STAGE_OPTIONS: EducationStageOption[] = [
+  {
+    level: 'School (Grades 8–12)',
+    shortDesc: 'Middle, high school, or senior secondary student',
+    gradeOrYearPresets: ['Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'],
+  },
+  {
+    level: 'Undergraduate (Bachelor’s)',
+    shortDesc: 'Pursuing a bachelor’s degree (B.A., B.Sc., B.Tech, B.Com, etc.)',
+    gradeOrYearPresets: ['1st Year', '2nd Year', '3rd Year', '4th Year / Final Year'],
+  },
+  {
+    level: 'Graduate',
+    shortDesc: 'Completed bachelor’s degree and planning next steps',
+    gradeOrYearPresets: ['Recent Graduate', 'Graduate (Job / Career Prep)', 'Bridge / Gap Year'],
+  },
+  {
+    level: 'Postgraduate (Master’s)',
+    shortDesc: 'Pursuing or enrolled in a Master’s or PG program',
+    gradeOrYearPresets: ['1st Year Master’s', '2nd Year Master’s', 'PG Diploma'],
+  },
+  {
+    level: 'Diploma / Vocational',
+    shortDesc: 'Polytechnic, ITI, associate, or skill certificate program',
+    gradeOrYearPresets: ['1st Year Diploma', '2nd Year Diploma', '3rd Year Diploma', 'Certificate Track'],
+  },
+  {
+    level: 'PhD / Doctoral',
+    shortDesc: 'Doctoral research or advanced academic track',
+    gradeOrYearPresets: ['Early Research', 'Doctoral Candidate'],
+  },
+];
+
 export const DEFAULT_PROFILE: StudentProfile = {
   name: 'Babu',
-  course: 'Undergraduate Student · Exploring All Subjects',
-  selectedTopic: 'Python Web Development',
+  college: '',
+  educationLevel: '',
+  gradeOrYear: '',
+  course: '',
+  selectedTopic: '',
+  hasCompletedDetails: false,
   hasCompletedQuiz: false,
   quizAnswers: {
     q1: '',
@@ -27,6 +119,15 @@ export const DEFAULT_PROFILE: StudentProfile = {
   },
   subjectScores: [],
 };
+
+export function formatEducationSummary(profile: Pick<StudentProfile, 'educationLevel' | 'gradeOrYear' | 'course'>): string {
+  const parts = [
+    profile.educationLevel.trim(),
+    profile.gradeOrYear.trim(),
+    profile.course.trim(),
+  ].filter(Boolean);
+  return parts.length > 0 ? parts.join(' · ') : 'Student · Exploring options';
+}
 
 export interface QuizChoiceDef {
   label: string;
@@ -356,6 +457,19 @@ export const POPULAR_TOPICS = [
   'UI/UX & Product Design',
   'Business & Social Entrepreneurship',
   'Data Analytics & AI',
+];
+
+export const OTHER_EXPLORATION_TOPICS = [
+  'Psychology & Counseling',
+  'Environmental Science',
+  'Law, Civics & Human Rights',
+  'Journalism & Digital Media',
+  'Biotechnology & Genetics',
+  'Robotics & Embedded Systems',
+  'Finance & Economics',
+  'Teaching & Education Leadership',
+  'Graphic Design & Illustration',
+  'Healthcare & Nursing Care',
 ];
 
 export const STARTER_ROUTES: Record<string, LearningRoute> = {

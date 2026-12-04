@@ -62,13 +62,68 @@ export function RouteMapPage({
     setShowTopicSwitcher(false);
   };
 
+  if (!selectedTopic.trim()) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+        <form onSubmit={handleTopicSubmit} className="rounded-[24px] clay-card p-6 sm:p-8 space-y-5">
+          <div>
+            <p className="text-xs font-medium text-[#656082] dark:text-[#C2BCE0]">Personalised Route Map</p>
+            <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#221F3B] dark:text-[#F4F2FF]">
+              What topic are you interested in?
+            </h1>
+            <p className="mt-2 text-sm text-[#656082] dark:text-[#C2BCE0]">
+              Enter any subject or career topic you want to learn, and we will build a tailored 7-step Route Map for it.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3">
+            <label htmlFor="route-empty-topic-input" className="sr-only">
+              Topic you are interested in
+            </label>
+            <input
+              id="route-empty-topic-input"
+              type="text"
+              value={topicDraft}
+              onChange={(e) => setTopicDraft(e.target.value)}
+              placeholder="Enter any topic you are interested in..."
+              className="min-h-[44px] flex-1 rounded-xl clay-inset px-4 py-3 text-sm text-[#221F3B] dark:text-[#F4F2FF] placeholder:text-[#656082] dark:placeholder:text-[#A59EC6] focus:border-[#6F31E2] focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={!topicDraft.trim() || isLoadingRoute}
+              className="min-h-[44px] rounded-xl clay-btn-primary px-6 py-3 text-sm font-semibold disabled:opacity-45 transition-all whitespace-nowrap shrink-0"
+            >
+              Build Route Map
+            </button>
+          </div>
+
+          <div className="pt-2">
+            <p className="text-xs font-medium text-[#656082] dark:text-[#C2BCE0] mb-2.5">Or pick a popular subject:</p>
+            <div className="flex flex-wrap gap-2">
+              {POPULAR_TOPICS.map((topic) => (
+                <button
+                  key={topic}
+                  type="button"
+                  onClick={() => onChangeTopic(topic)}
+                  className="rounded-xl clay-lavender px-3.5 py-2 text-xs font-semibold text-[#221F3B] dark:text-[#F4F2FF] hover:brightness-98 transition-all whitespace-nowrap"
+                >
+                  {topic}
+                </button>
+              ))}
+            </div>
+          </div>
+        </form>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       {/* Header & Progress */}
       <div className="rounded-[24px] clay-lavender p-6 sm:p-7">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#5D567C]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#5D567C] dark:text-[#C2BCE0]">
               <span>Personalised Learning Route</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">{totalSteps} steps</span>
@@ -76,25 +131,32 @@ export function RouteMapPage({
               <button
                 type="button"
                 onClick={() => setShowTopicSwitcher((prev) => !prev)}
-                className="font-semibold text-[#7C3AED] hover:underline"
+                className="font-semibold text-[#7C3AED] dark:text-[#C4B5FD] hover:underline"
               >
                 {showTopicSwitcher ? 'Hide topic switcher' : 'Switch topic'}
               </button>
             </div>
-            <h1 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-[#221F3B]">
+            <h1 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-[#221F3B] dark:text-[#F4F2FF]">
               {selectedTopic}
             </h1>
-            <p className="mt-2 text-sm text-[#5D567C] leading-relaxed">{route.overview}</p>
+            <p className="mt-2 text-sm text-[#5D567C] dark:text-[#C2BCE0] leading-relaxed">{route.overview}</p>
           </div>
 
           <div className="w-full lg:w-72 shrink-0 rounded-2xl clay-mint p-4">
-            <div className="flex items-center justify-between text-xs font-semibold text-[#11664C] mb-2">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#11664C] dark:text-[#A7F3D0] mb-2">
               <span>Completed</span>
               <span className="tabular-nums">
                 {completedCount} of {totalSteps} ({progressPercent}%)
               </span>
             </div>
-            <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/80">
+            <div
+              role="progressbar"
+              aria-label="Route steps completed"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPercent}
+              className="h-2.5 w-full overflow-hidden rounded-full bg-white/80 dark:bg-[#19162E]"
+            >
               <div
                 className="h-full rounded-full bg-[#169C73] transition-transform duration-200 origin-left"
                 style={{ transform: `scaleX(${progressPercent / 100})` }}
@@ -106,13 +168,13 @@ export function RouteMapPage({
         {showTopicSwitcher && (
           <form
             onSubmit={handleTopicSubmit}
-            className="mt-6 border-t border-white/60 pt-5 space-y-3"
+            className="mt-6 border-t border-white/60 dark:border-white/15 pt-5 space-y-3"
           >
             <label
               htmlFor="route-topic-input"
-              className="block text-xs font-semibold text-[#221F3B]"
+              className="block text-xs font-semibold text-[#221F3B] dark:text-[#F4F2FF]"
             >
-              Change your learning topic (this updates your Route Map, Opportunities, and Mentor)
+              Change your learning topic (this updates your Route Map, Score, Opportunities, and Bot)
             </label>
             <div className="flex flex-col sm:flex-row gap-3">
               <input
@@ -120,8 +182,8 @@ export function RouteMapPage({
                 type="text"
                 value={topicDraft}
                 onChange={(e) => setTopicDraft(e.target.value)}
-                placeholder="Enter a topic like Social Work, Python Web Development, Data Analytics..."
-                className="flex-1 rounded-xl clay-inset px-4 py-2.5 text-sm text-[#221F3B] focus:border-[#8344F6] focus:outline-none"
+                placeholder="Enter any topic you are interested in..."
+                className="flex-1 rounded-xl clay-inset px-4 py-2.5 text-sm text-[#221F3B] dark:text-[#F4F2FF] focus:border-[#8344F6] focus:outline-none"
               />
               <button
                 type="submit"
@@ -144,7 +206,7 @@ export function RouteMapPage({
                   className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                     selectedTopic === topic
                       ? 'bg-[#8344F6] text-white'
-                      : 'bg-white/80 text-[#5D567C] hover:bg-white'
+                      : 'bg-white/80 dark:bg-[#19162E] text-[#5D567C] dark:text-[#C2BCE0] hover:bg-white'
                   }`}
                 >
                   {topic}
@@ -157,12 +219,12 @@ export function RouteMapPage({
 
       {isLoadingRoute && (
         <div className="rounded-[24px] clay-card p-8 flex items-center gap-4">
-          <Loader2 className="h-6 w-6 animate-spin text-[#8344F6] shrink-0" aria-hidden="true" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#8344F6] dark:text-[#C4B5FD] shrink-0" aria-hidden="true" />
           <div>
-            <p className="font-display text-base font-semibold text-[#221F3B]">
+            <p className="font-display text-base font-semibold text-[#221F3B] dark:text-[#F4F2FF]">
               Personalising your learning route for {selectedTopic}...
             </p>
-            <p className="text-sm text-[#656082]">
+            <p className="text-sm text-[#656082] dark:text-[#C2BCE0]">
               Organizing clear beginner steps and practical next actions.
             </p>
           </div>
@@ -174,7 +236,7 @@ export function RouteMapPage({
           role="alert"
           className="rounded-[24px] clay-pink p-5 flex flex-wrap items-center justify-between gap-4"
         >
-          <p className="text-sm font-medium text-[#9F1239]">{routeError}</p>
+          <p className="text-sm font-medium text-[#9F1239] dark:text-[#FECDD3]">{routeError}</p>
           <button
             type="button"
             onClick={onRetryRoute}
@@ -215,12 +277,13 @@ export function RouteMapPage({
                           ? `Mark step ${step.stepNumber} (${step.title}) incomplete`
                           : `Mark step ${step.stepNumber} (${step.title}) complete`
                       }
-                      className="mt-0.5 shrink-0 rounded-full p-1 text-[#11664C] hover:bg-white/70 transition-colors"
+                      aria-pressed={isDone}
+                      className="mt-0.5 shrink-0 rounded-full p-1.5 text-[#11664C] hover:bg-white/70 transition-colors"
                     >
                       {isDone ? (
-                        <CheckCircle2 className="h-5 w-5 text-[#11664C]" aria-hidden="true" />
+                        <CheckCircle2 className="h-5 w-5 text-[#11664C] dark:text-[#6EE7B7]" aria-hidden="true" />
                       ) : (
-                        <Circle className="h-5 w-5 text-[#8E87A3]" aria-hidden="true" />
+                        <Circle className="h-5 w-5 text-[#595375] dark:text-[#C2BCE0]" aria-hidden="true" />
                       )}
                     </button>
 
@@ -229,7 +292,7 @@ export function RouteMapPage({
                       onClick={() => setSelectedStepId(step.id)}
                       className="flex-1 text-left"
                     >
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#656082]">
+                      <div className="flex items-center justify-between gap-2 text-xs text-[#656082] dark:text-[#C2BCE0]">
                         <span className="font-mono font-medium tabular-nums">
                           Step 0{step.stepNumber}
                         </span>
@@ -239,7 +302,7 @@ export function RouteMapPage({
                       </div>
                       <p
                         className={`mt-1 font-display text-base font-semibold ${
-                          isDone ? 'text-[#11664C]' : 'text-[#221F3B]'
+                          isDone ? 'text-[#11664C] dark:text-[#A7F3D0]' : 'text-[#221F3B] dark:text-[#F4F2FF]'
                         }`}
                       >
                         {step.title}
@@ -255,7 +318,7 @@ export function RouteMapPage({
           {activeStep && (
             <div className="lg:col-span-7 rounded-[24px] clay-card p-6 sm:p-8 lg:sticky lg:top-24">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#656082]">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#656082] dark:text-[#C2BCE0]">
                   <span className="font-mono tabular-nums">
                     Step 0{activeStep.stepNumber} of 0{totalSteps}
                   </span>
@@ -268,7 +331,7 @@ export function RouteMapPage({
                   onClick={() => onToggleStepComplete(activeStep.id)}
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                     completedStepIds.includes(activeStep.id)
-                      ? 'clay-mint text-[#11664C]'
+                      ? 'clay-mint text-[#11664C] dark:text-[#A7F3D0]'
                       : 'clay-btn-primary'
                   }`}
                 >
@@ -277,25 +340,25 @@ export function RouteMapPage({
                 </button>
               </div>
 
-              <h2 className="mt-4 font-display text-2xl font-bold text-[#221F3B]">
+              <h2 className="mt-4 font-display text-2xl font-bold text-[#221F3B] dark:text-[#F4F2FF]">
                 {activeStep.title}
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#656082] leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#656082] dark:text-[#C2BCE0] leading-relaxed">
                 {activeStep.description}
               </p>
 
               {/* Suggested Next Actions */}
-              <div className="mt-6 border-t border-[#E6E0FA] pt-6">
-                <h3 className="font-display text-sm font-bold text-[#221F3B]">
+              <div className="mt-6 border-t border-[#E6E0FA] dark:border-[#342D5C] pt-6">
+                <h3 className="font-display text-sm font-bold text-[#221F3B] dark:text-[#F4F2FF]">
                   Suggested next actions
                 </h3>
                 <ul className="mt-3 space-y-2.5">
                   {activeStep.nextActions.map((action, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 rounded-2xl clay-inset p-3.5 text-sm text-[#221F3B]"
+                      className="flex items-start gap-3 rounded-2xl clay-inset p-3.5 text-sm text-[#221F3B] dark:text-[#F4F2FF]"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-lg bg-[#EFEAFF] font-mono text-xs font-semibold text-[#7C3AED] tabular-nums">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-lg bg-[#EFEAFF] dark:bg-[#2E2759] font-mono text-xs font-semibold text-[#7C3AED] dark:text-[#DDD6FE] tabular-nums">
                         {idx + 1}
                       </span>
                       <span className="leading-relaxed">{action}</span>
@@ -306,10 +369,10 @@ export function RouteMapPage({
 
               {/* Helpful Key Terms */}
               {activeStep.keyTerms.length > 0 && (
-                <div className="mt-6 border-t border-[#E6E0FA] pt-6">
+                <div className="mt-6 border-t border-[#E6E0FA] dark:border-[#342D5C] pt-6">
                   <div className="flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-[#8344F6]" aria-hidden="true" />
-                    <h3 className="font-display text-sm font-bold text-[#221F3B]">
+                    <BookOpen className="h-4 w-4 text-[#8344F6] dark:text-[#C4B5FD]" aria-hidden="true" />
+                    <h3 className="font-display text-sm font-bold text-[#221F3B] dark:text-[#F4F2FF]">
                       Key terms in plain language
                     </h3>
                   </div>
@@ -319,10 +382,10 @@ export function RouteMapPage({
                         key={item.term}
                         className="rounded-2xl clay-lavender p-3.5"
                       >
-                        <p className="font-display text-sm font-semibold text-[#221F3B]">
+                        <p className="font-display text-sm font-semibold text-[#221F3B] dark:text-[#F4F2FF]">
                           {item.term}
                         </p>
-                        <p className="mt-1 text-xs text-[#5D567C] leading-relaxed">
+                        <p className="mt-1 text-xs text-[#5D567C] dark:text-[#C2BCE0] leading-relaxed">
                           {item.explanation}
                         </p>
                       </div>
@@ -332,14 +395,14 @@ export function RouteMapPage({
               )}
 
               {/* Step Footer Actions */}
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E0FA] pt-5">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E0FA] dark:border-[#342D5C] pt-5">
                 <button
                   type="button"
                   onClick={() => onAskMentorAboutStep(activeStep)}
-                  className="inline-flex items-center gap-2 rounded-xl clay-lavender px-4 py-2.5 text-sm font-semibold text-[#221F3B] hover:brightness-98 transition-all whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 rounded-xl clay-lavender px-4 py-2.5 text-sm font-semibold text-[#221F3B] dark:text-[#F4F2FF] hover:brightness-98 transition-all whitespace-nowrap shrink-0"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#7C3AED]" aria-hidden="true" />
-                  Ask Mentor about this step
+                  <MessageCircle className="h-4 w-4 text-[#7C3AED] dark:text-[#C4B5FD]" aria-hidden="true" />
+                  Ask Bot about this step
                 </button>
 
                 {activeStep.stepNumber < totalSteps && (
@@ -351,7 +414,7 @@ export function RouteMapPage({
                       );
                       if (next) setSelectedStepId(next.id);
                     }}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7C3AED] hover:text-[#6D28D9] whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7C3AED] dark:text-[#C4B5FD] hover:text-[#6D28D9] whitespace-nowrap shrink-0"
                   >
                     Next step
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

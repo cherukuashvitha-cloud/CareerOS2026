@@ -1,4 +1,4 @@
-export type AppSection = 'home' | 'route' | 'opportunities' | 'mentor';
+export type AppSection = 'home' | 'route' | 'score' | 'opportunities' | 'bot';
 
 export type SubjectDomain =
   | 'Social Work & Community'
@@ -6,6 +6,29 @@ export type SubjectDomain =
   | 'Science & Healthcare'
   | 'Arts, Design & Media'
   | 'Business, Law & Policy';
+
+export type EducationLevel =
+  | 'School (Grades 8–12)'
+  | 'Undergraduate (Bachelor’s)'
+  | 'Graduate'
+  | 'Postgraduate (Master’s)'
+  | 'Diploma / Vocational'
+  | 'PhD / Doctoral';
+
+export type ThemeMode = 'light' | 'dark';
+
+export type FontPreference = 'default' | 'outfit' | 'manrope' | 'lora' | 'mono';
+
+export interface DisplayPreferences {
+  theme: ThemeMode;
+  font: FontPreference;
+}
+
+export interface AuthUser {
+  identifier: string;
+  identifierType: 'email' | 'mobile';
+  createdAt: string;
+}
 
 export interface QuizAnswers {
   q1: string;
@@ -32,8 +55,12 @@ export interface CareerSuggestion {
 
 export interface StudentProfile {
   name: string;
+  college: string;
+  educationLevel: string;
+  gradeOrYear: string;
   course: string;
   selectedTopic: string;
+  hasCompletedDetails: boolean;
   hasCompletedQuiz: boolean;
   quizAnswers: QuizAnswers;
   subjectScores: SubjectScore[];
@@ -85,4 +112,6 @@ export interface ChatMessage {
   role: 'user' | 'model';
   text: string;
   timestamp: string;
+  isVoice?: boolean;
+  durationSec?: number;
 }

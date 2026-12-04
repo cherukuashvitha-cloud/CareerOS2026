@@ -48,14 +48,14 @@ export function VisualScoreboard({
       <section aria-label="Visual Scoreboard" className="rounded-[24px] clay-card p-6 sm:p-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-xs font-medium text-[#656082]">
-              <BarChart3 className="h-4 w-4 text-[#8344F6]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs font-medium text-[#656082] dark:text-[#C2BCE0]">
+              <BarChart3 className="h-4 w-4 text-[#8344F6] dark:text-[#C4B5FD]" aria-hidden="true" />
               <span>Visual Scoreboard</span>
             </div>
-            <h2 className="mt-1 font-display text-lg sm:text-xl font-bold text-[#221F3B]">
+            <h2 className="mt-1 font-display text-lg sm:text-xl font-bold text-[#221F3B] dark:text-[#F4F2FF]">
               All-Subjects Scoreboard
             </h2>
-            <p className="mt-1 text-sm text-[#656082]">
+            <p className="mt-1 text-sm text-[#656082] dark:text-[#C2BCE0]">
               Take the 6-question all-subjects quiz to see your visual scores across Social Work, Science, Arts, Business, and Technology.
             </p>
           </div>
@@ -80,21 +80,21 @@ export function VisualScoreboard({
       {!compact && (
         <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
           <div className="rounded-[20px] clay-lavender p-4 sm:p-5">
-            <p className="text-xs font-medium text-[#5D567C]">Top Subject Match</p>
-            <p className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#221F3B] tabular-nums">
+            <p className="text-xs font-medium text-[#5D567C] dark:text-[#C2BCE0]">Top Subject Match</p>
+            <p className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#221F3B] dark:text-[#F4F2FF] tabular-nums">
               {topSubject?.score ?? 0}%
             </p>
-            <p className="mt-1 text-xs font-semibold text-[#6F31E2] truncate">
+            <p className="mt-1 text-xs font-semibold text-[#6F31E2] dark:text-[#C4B5FD] truncate">
               {topSubject?.domain}
             </p>
           </div>
 
           <div className="rounded-[20px] clay-mint p-4 sm:p-5">
-            <p className="text-xs font-medium text-[#11664C]">Social &amp; Community</p>
-            <p className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#221F3B] tabular-nums">
+            <p className="text-xs font-medium text-[#11664C] dark:text-[#A7F3D0]">Social &amp; Community</p>
+            <p className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#221F3B] dark:text-[#F4F2FF] tabular-nums">
               {socialSubject?.score ?? 0}%
             </p>
-            <p className="mt-1 text-xs font-medium text-[#11664C] truncate">
+            <p className="mt-1 text-xs font-medium text-[#11664C] dark:text-[#A7F3D0] truncate">
               {(socialSubject?.score ?? 0) >= 45
                 ? 'Strong fit for Social Work'
                 : 'Social impact affinity'}
@@ -102,21 +102,21 @@ export function VisualScoreboard({
           </div>
 
           <div className="rounded-[20px] clay-pink p-4 sm:p-5">
-            <p className="text-xs font-medium text-[#9F1239]">Route Map Progress</p>
-            <p className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#221F3B] tabular-nums">
+            <p className="text-xs font-medium text-[#9F1239] dark:text-[#FECDD3]">Route Map Progress</p>
+            <p className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#221F3B] dark:text-[#F4F2FF] tabular-nums">
               {routePercent}%
             </p>
-            <p className="mt-1 text-xs font-medium text-[#9F1239] tabular-nums truncate">
+            <p className="mt-1 text-xs font-medium text-[#9F1239] dark:text-[#FECDD3] tabular-nums truncate">
               {completedCount} of {totalSteps} steps done
             </p>
           </div>
 
           <div className="rounded-[20px] clay-card p-4 sm:p-5">
-            <p className="text-xs font-medium text-[#656082]">Active Topic</p>
-            <p className="mt-2 font-display text-base sm:text-lg font-bold text-[#221F3B] line-clamp-2">
-              {selectedTopic}
+            <p className="text-xs font-medium text-[#656082] dark:text-[#C2BCE0]">Active Topic</p>
+            <p className="mt-2 font-display text-base sm:text-lg font-bold text-[#221F3B] dark:text-[#F4F2FF] line-clamp-2">
+              {selectedTopic.trim() || 'Choose a topic'}
             </p>
-            <p className="mt-1 text-xs text-[#656082] tabular-nums">
+            <p className="mt-1 text-xs text-[#656082] dark:text-[#C2BCE0] tabular-nums">
               {subjectScores.length} subjects scored
             </p>
           </div>
@@ -127,16 +127,16 @@ export function VisualScoreboard({
       <div className="rounded-[24px] clay-card p-6 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-xs font-medium text-[#656082]">
-              <BarChart3 className="h-4 w-4 text-[#8344F6]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs font-medium text-[#656082] dark:text-[#C2BCE0]">
+              <BarChart3 className="h-4 w-4 text-[#8344F6] dark:text-[#C4B5FD]" aria-hidden="true" />
               <span>Visual Scoreboard · All Subjects</span>
             </div>
-            <h3 className="mt-1 font-display text-lg font-bold text-[#221F3B]">
+            <h3 className="mt-1 font-display text-lg font-bold text-[#221F3B] dark:text-[#F4F2FF]">
               Subject Affinity &amp; Score Comparison
             </h3>
           </div>
           {onSelectTopic && (
-            <span className="text-xs text-[#656082]">
+            <span className="text-xs text-[#656082] dark:text-[#C2BCE0]">
               Click any subject column to develop its Route Map
             </span>
           )}
@@ -166,7 +166,7 @@ export function VisualScoreboard({
                       onSelectTopic ? 'cursor-pointer' : 'cursor-default'
                     }`}
                   >
-                    <span className="mb-1.5 font-mono text-[11px] font-semibold text-[#221F3B] tabular-nums">
+                    <span className="mb-1.5 font-mono text-[11px] font-semibold text-[#221F3B] dark:text-[#F4F2FF] tabular-nums">
                       {item.score}%
                     </span>
                     <div className="w-full max-w-[44px] flex-1 flex items-end justify-center">
@@ -175,7 +175,7 @@ export function VisualScoreboard({
                         style={{ height: `${barHeight}%` }}
                       />
                     </div>
-                    <span className="mt-2.5 text-[11px] font-medium text-[#656082] text-center leading-tight line-clamp-2">
+                    <span className="mt-2.5 text-[11px] font-medium text-[#656082] dark:text-[#C2BCE0] text-center leading-tight line-clamp-2">
                       {SHORT_DOMAIN_LABELS[item.domain] ?? item.domain}
                     </span>
                   </button>
@@ -192,20 +192,20 @@ export function VisualScoreboard({
                 <div key={item.domain} className="space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-[#656082] tabular-nums">
+                      <span className="font-mono text-xs font-semibold text-[#656082] dark:text-[#C2BCE0] tabular-nums">
                         0{idx + 1}.
                       </span>
-                      <span className="font-medium text-[#221F3B]">{item.domain}</span>
+                      <span className="font-medium text-[#221F3B] dark:text-[#F4F2FF]">{item.domain}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs font-semibold text-[#221F3B] tabular-nums">
+                      <span className="font-mono text-xs font-semibold text-[#221F3B] dark:text-[#F4F2FF] tabular-nums">
                         {item.score}%
                       </span>
                       {onSelectTopic && (
                         <button
                           type="button"
                           onClick={() => onSelectTopic(item.recommendedTopic)}
-                          className="text-xs font-semibold text-[#7C3AED] hover:underline whitespace-nowrap"
+                          className="text-xs font-semibold text-[#7C3AED] dark:text-[#C4B5FD] hover:underline whitespace-nowrap"
                         >
                           Build {item.recommendedTopic} route
                         </button>

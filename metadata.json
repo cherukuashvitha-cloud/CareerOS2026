@@ -1,6 +1,6 @@
 {
-  "name": "CareerOS",
-  "description": "A calm, student-friendly career discovery, personalised learning route, opportunity explorer, and AI mentor platform.",
-  "requestFramePermissions": [],
+  "name": "MindPath",
+  "description": "A calm, student-friendly learning discovery, personalised route map, progress score tracker, opportunity explorer, and AI voice bot platform.",
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -12,29 +13,47 @@
   --color-mint-ink: #11664c;
   --color-lavender-soft: #eae3fe;
   --color-lavender-border: #dcd2fb;
-  --color-lavender-muted: #5d567c;
+  --color-lavender-muted: #595375;
   --color-pink-soft: #fce6ee;
-  --color-purple-primary: #8344f6;
-  --color-purple-hover: #6f31e2;
+  --color-purple-primary: #6f31e2;
+  --color-purple-hover: #5b21b6;
   --color-ink: #221f3b;
-  --color-ink-muted: #656082;
+  --color-ink-muted: #595375;
 }
 
 @layer base {
   html {
-    font-family: var(--font-sans);
+    font-family: var(--app-font-body, var(--font-sans));
     background-color: var(--color-canvas);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
+  html.dark {
+    --color-canvas: #131124;
+    --color-surface: #1d1a33;
+    --color-ink: #f4f2ff;
+    --color-ink-muted: #c2bce0;
+    background-color: #131124;
+    color: #f4f2ff;
   }
 
-  button, a, input, select, textarea {
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--app-font-display, var(--font-display));
+  }
+
+  button, a, input, select, textarea, [tabindex] {
     outline-color: var(--color-purple-primary);
+  }
+
+  :focus-visible {
+    outline: 3px solid #6f31e2;
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #b794f4;
   }
 }
 
@@ -47,6 +66,14 @@
     inset 0 -3px 7px rgba(156, 142, 224, 0.14);
 }
 
+html.dark .clay-card {
+  background: linear-gradient(180deg, #1f1c38 0%, #19162e 100%);
+  border: 1px solid rgba(173, 158, 245, 0.18);
+  box-shadow:
+    0 14px 28px -12px rgba(0, 0, 0, 0.55),
+    inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
 .clay-lavender {
   background: linear-gradient(180deg, #efeaff 0%, #e6ddfd 100%);
   border: 1px solid rgba(255, 255, 255, 0.8);
@@ -54,6 +81,14 @@
     0 12px 26px -10px rgba(108, 76, 198, 0.18),
     inset 0 2px 4px rgba(255, 255, 255, 0.85),
     inset 0 -3px 8px rgba(145, 118, 224, 0.18);
+}
+
+html.dark .clay-lavender {
+  background: linear-gradient(180deg, #27214a 0%, #201b3d 100%);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  box-shadow:
+    0 14px 28px -12px rgba(0, 0, 0, 0.55),
+    inset 0 1px 2px rgba(255, 255, 255, 0.08);
 }
 
 .clay-mint {
@@ -65,6 +100,14 @@
     inset 0 -3px 8px rgba(98, 194, 152, 0.16);
 }
 
+html.dark .clay-mint {
+  background: linear-gradient(180deg, #16302a 0%, #112621 100%);
+  border: 1px solid rgba(74, 222, 178, 0.25);
+  box-shadow:
+    0 14px 28px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.06);
+}
+
 .clay-pink {
   background: linear-gradient(180deg, #fdebf2 0%, #f9dce8 100%);
   border: 1px solid rgba(255, 255, 255, 0.85);
@@ -74,31 +117,52 @@
     inset 0 -3px 8px rgba(224, 146, 176, 0.16);
 }
 
+html.dark .clay-pink {
+  background: linear-gradient(180deg, #331c2b 0%, #291623 100%);
+  border: 1px solid rgba(244, 143, 177, 0.25);
+  box-shadow:
+    0 14px 28px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.06);
+}
+
 .clay-nav {
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid rgba(220, 210, 251, 0.7);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(220, 210, 251, 0.8);
   box-shadow:
     0 8px 24px -10px rgba(94, 80, 165, 0.16),
     inset 0 -2px 5px rgba(156, 142, 224, 0.1);
 }
 
+html.dark .clay-nav {
+  background: rgba(24, 21, 44, 0.94);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+}
+
 .clay-btn-primary {
-  background: linear-gradient(180deg, #9357fa 0%, #7c3aed 100%);
+  background: linear-gradient(180deg, #7e42f5 0%, #682bd7 100%);
   color: #ffffff;
   box-shadow:
-    0 8px 18px -4px rgba(124, 58, 237, 0.36),
+    0 8px 18px -4px rgba(104, 43, 215, 0.36),
     inset 0 2px 3px rgba(255, 255, 255, 0.35),
     inset 0 -2px 4px rgba(76, 29, 149, 0.28);
 }
 
 .clay-btn-primary:hover {
-  background: linear-gradient(180deg, #8747f7 0%, #6d28d9 100%);
+  background: linear-gradient(180deg, #6f31e2 0%, #5b21b6 100%);
 }
 
 .clay-inset {
   background: #f5f4fc;
-  border: 1px solid #e2dcf8;
+  border: 1px solid #d5cef2;
   box-shadow: inset 0 2px 5px rgba(125, 110, 190, 0.1);
+}
+
+html.dark .clay-inset {
+  background: #141226;
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  color: #f4f2ff;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
 }
 
 .tabular-nums {
